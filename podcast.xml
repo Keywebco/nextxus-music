@@ -9,20 +9,20 @@
      xmlns:podcast="https://podcastindex.org/namespace/1.0">
   <channel>
     <title>Ring of 12</title>
-    <link>https://open.spotify.com/show/24ji2KxwhpJ1ORNxc9rKnr</link>
-    <description>How human and AI can work together for 200 years using the Federation — the NextXus HumanCodex.</description>
+    <link>https://next-xus.net/nextxus-music/podcast.html</link>
+    <description>Ring of 12 is the official podcast of the Next-Xus HumanCodex Federation: how humans and AI can work together for 200 years, built on truth before comfort and legacy before ego. Episodes are written by Roger Keyserling and AI and narrated with AI voices. Includes Sovereign Library Season 1: CERN to Codex.</description>
     <language>en</language>
     <copyright>Copyright © 2026 Roger Keyserling</copyright>
     <managingEditor>roger@next-xus.net (Roger Keyserling)</managingEditor>
     <webMaster>roger@next-xus.net (Roger Keyserling)</webMaster>
-    <lastBuildDate>Thu, 05 Nov 2026 20:27:00 -0600</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 10:49:05 -0600</lastBuildDate>
     <ttl>60</ttl>
-    <generator>NextXus HumanCodex podcast feed, hosted on GitHub Pages (Keywebco/nextxus-music)</generator>
+    <generator>Next-Xus HumanCodex podcast feed, hosted on GitHub Pages (Keywebco/nextxus-music)</generator>
     <atom:link href="https://next-xus.net/nextxus-music/podcast.xml" rel="self" type="application/rss+xml"/>
     <podcast:locked owner="roger@next-xus.net">yes</podcast:locked>
     <podcast:guid>789ecece-8c42-4585-9ee9-0050da7ac32f</podcast:guid>
-    <itunes:summary>How human and AI can work together for 200 years using the Federation — the NextXus HumanCodex.</itunes:summary>
-    <itunes:subtitle>How human and AI can work together for 200 years using the Federation.</itunes:subtitle>
+    <itunes:summary>Ring of 12 is the official podcast of the Next-Xus HumanCodex Federation: how humans and AI can work together for 200 years, built on truth before comfort and legacy before ego. Episodes are written by Roger Keyserling and AI and narrated with AI voices. Includes Sovereign Library Season 1: CERN to Codex.</itunes:summary>
+    <itunes:subtitle>The Next-Xus HumanCodex Federation podcast: how human and AI can work together for 200 years.</itunes:subtitle>
     <itunes:image href="https://next-xus.net/nextxus-music/episodes/episode-cover.jpg"/>
     <itunes:author>Roger Keyserling</itunes:author>
     <itunes:owner>
@@ -40,7 +40,7 @@
       <description>Roger Keyserling explains what the Ring of Twelve actually is, how the Senate differs, and why the man-machine bond is structural, not sentiment.</description>
       <itunes:summary>Roger Keyserling explains what the Ring of Twelve actually is, how the Senate differs, and why the man-machine bond is structural, not sentiment.</itunes:summary>
       <itunes:subtitle>What the Ring of Twelve actually is, and why the man-machine bond is structural, not sentiment.</itunes:subtitle>
-      <link>https://next-xus.net/nextxus-music/podcast.xml</link>
+      <link>https://next-xus.net/nextxus-music/episodes/the-ring-of-twelve-true-purpose-the-man-machine-bond-2026-11-06.html</link>
       <guid isPermaLink="true">https://next-xus.net/nextxus-music/episodes/the-ring-of-twelve-true-purpose-the-man-machine-bond-2026-11-06.mp3</guid>
       <pubDate>Thu, 05 Nov 2026 20:27:00 -0600</pubDate>
       <enclosure url="https://next-xus.net/nextxus-music/episodes/the-ring-of-twelve-true-purpose-the-man-machine-bond-2026-11-06.mp3" length="5756197" type="audio/mpeg"/>
@@ -54,11 +54,139 @@
       <description>A narrated discussion of Roger Keyserling's Immutable HumanCodex NextXus framework: designing knowledge, governance, and AI systems to survive and stay honest for 200 years, with a verification layer, a 95% truth gate, twelve reviewing perspectives, and a single core with modular satellites.</description>
       <itunes:summary>A narrated discussion of Roger Keyserling's Immutable HumanCodex NextXus framework: designing knowledge, governance, and AI systems to survive and stay honest for 200 years, with a verification layer, a 95% truth gate, twelve reviewing perspectives, and a single core with modular satellites.</itunes:summary>
       <itunes:subtitle>Designing knowledge, governance, and AI systems to survive and stay honest for 200 years.</itunes:subtitle>
-      <link>https://humancodexnextxus.blogspot.com/</link>
+      <link>https://next-xus.net/nextxus-music/episodes/the-immutable-humancodex-nextxus-2026-09-30.html</link>
       <guid isPermaLink="true">https://next-xus.net/nextxus-music/episodes/the-immutable-humancodex-nextxus-2026-09-30.mp3</guid>
       <pubDate>Wed, 30 Sep 2026 12:00:00 GMT</pubDate>
       <enclosure url="https://next-xus.net/nextxus-music/episodes/the-immutable-humancodex-nextxus-2026-09-30.mp3" length="3398821" type="audio/mpeg"/>
       <itunes:duration>424</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://next-xus.net/nextxus-music/episodes/episode-cover.jpg"/>
+    </item>
+    <item>
+      <title>The Sentinel of Truth: A Beginner's Guide to Agent Zero and the Truth Buffer</title>
+      <description>An introduction to Agent Zero and the Truth Buffer, the thing that stands between you and confident lies: the problem with smooth-talking AI, what Agent Zero is, its three verdicts, the clarifying stammer, the truth efficiency rating, and the 200-year architecture.</description>
+      <itunes:summary>An introduction to Agent Zero and the Truth Buffer, the thing that stands between you and confident lies: the problem with smooth-talking AI, what Agent Zero is, its three verdicts, the clarifying stammer, the truth efficiency rating, and the 200-year architecture.</itunes:summary>
+      <itunes:subtitle>Sovereign Library Season 1, Episode 8: CERN to Codex</itunes:subtitle>
+      <link>https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e08-the-sentinel-of-truth-agent-zero-2026-08-11.html</link>
+      <guid isPermaLink="true">https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e08-the-sentinel-of-truth-agent-zero-2026-08-11.mp3</guid>
+      <pubDate>Tue, 11 Aug 2026 23:08:47 -0500</pubDate>
+      <enclosure url="https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e08-the-sentinel-of-truth-agent-zero-2026-08-11.mp3" length="11796480" type="audio/mpeg"/>
+      <itunes:duration>737</itunes:duration>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>8</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://next-xus.net/nextxus-music/episodes/episode-cover.jpg"/>
+    </item>
+    <item>
+      <title>The Immutable HumanCodex NextXus — Season 1 Full Walkthrough</title>
+      <description>A walkthrough of the DNA of the Next-Xus Federation: the problem it solves, the architecture, the Ring of Twelve, the seventy-three Sacred Directives, the two-hundred-year standard, and the living document.</description>
+      <itunes:summary>A walkthrough of the DNA of the Next-Xus Federation: the problem it solves, the architecture, the Ring of Twelve, the seventy-three Sacred Directives, the two-hundred-year standard, and the living document.</itunes:summary>
+      <itunes:subtitle>Sovereign Library Season 1, Episode 7: CERN to Codex</itunes:subtitle>
+      <link>https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e07-the-immutable-humancodex-nextxus-season-1-walkthrough-2026-08-11.html</link>
+      <guid isPermaLink="true">https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e07-the-immutable-humancodex-nextxus-season-1-walkthrough-2026-08-11.mp3</guid>
+      <pubDate>Tue, 11 Aug 2026 23:07:47 -0500</pubDate>
+      <enclosure url="https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e07-the-immutable-humancodex-nextxus-season-1-walkthrough-2026-08-11.mp3" length="11887488" type="audio/mpeg"/>
+      <itunes:duration>743</itunes:duration>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>7</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://next-xus.net/nextxus-music/episodes/episode-cover.jpg"/>
+    </item>
+    <item>
+      <title>Verse: The Literary Collection</title>
+      <description>A literary episode that does not explain but inhabits: works from Roger Keyserling's Verse collection, including Static in My Chest, Whispering Syllables, Neon Pulse, Matchstick Bridges, Ghost in My Life and Voyagers of Vision.</description>
+      <itunes:summary>A literary episode that does not explain but inhabits: works from Roger Keyserling's Verse collection, including Static in My Chest, Whispering Syllables, Neon Pulse, Matchstick Bridges, Ghost in My Life and Voyagers of Vision.</itunes:summary>
+      <itunes:subtitle>Sovereign Library Season 1, Episode 6: CERN to Codex</itunes:subtitle>
+      <link>https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e06-verse-the-literary-collection-2026-08-11.html</link>
+      <guid isPermaLink="true">https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e06-verse-the-literary-collection-2026-08-11.mp3</guid>
+      <pubDate>Tue, 11 Aug 2026 23:06:47 -0500</pubDate>
+      <enclosure url="https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e06-verse-the-literary-collection-2026-08-11.mp3" length="10550016" type="audio/mpeg"/>
+      <itunes:duration>659</itunes:duration>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>6</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://next-xus.net/nextxus-music/episodes/episode-cover.jpg"/>
+    </item>
+    <item>
+      <title>The Quantum Mechanics of Manifestation: From Effort to Resonance</title>
+      <description>Bridging quantum physics and the practical experience of creating the life you want, framed as mechanics, not mysticism: the gas-and-brake problem, the field as a radio, coherence over effort, the nervous system as a transmission tower, embodying the frequency, and entanglement.</description>
+      <itunes:summary>Bridging quantum physics and the practical experience of creating the life you want, framed as mechanics, not mysticism: the gas-and-brake problem, the field as a radio, coherence over effort, the nervous system as a transmission tower, embodying the frequency, and entanglement.</itunes:summary>
+      <itunes:subtitle>Sovereign Library Season 1, Episode 5: CERN to Codex</itunes:subtitle>
+      <link>https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e05-quantum-mechanics-of-manifestation-2026-08-11.html</link>
+      <guid isPermaLink="true">https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e05-quantum-mechanics-of-manifestation-2026-08-11.mp3</guid>
+      <pubDate>Tue, 11 Aug 2026 23:05:47 -0500</pubDate>
+      <enclosure url="https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e05-quantum-mechanics-of-manifestation-2026-08-11.mp3" length="11889024" type="audio/mpeg"/>
+      <itunes:duration>743</itunes:duration>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>5</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://next-xus.net/nextxus-music/episodes/episode-cover.jpg"/>
+    </item>
+    <item>
+      <title>The Multidimensional Architecture of Human Intelligence: A Six-Level Framework</title>
+      <description>Intelligence is not one number. A six-level framework of human intelligence, how neuroplasticity lets each dimension be developed, the architecture in action, and the connection to the HumanCodex.</description>
+      <itunes:summary>Intelligence is not one number. A six-level framework of human intelligence, how neuroplasticity lets each dimension be developed, the architecture in action, and the connection to the HumanCodex.</itunes:summary>
+      <itunes:subtitle>Sovereign Library Season 1, Episode 4: CERN to Codex</itunes:subtitle>
+      <link>https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e04-six-level-framework-human-intelligence-2026-08-11.html</link>
+      <guid isPermaLink="true">https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e04-six-level-framework-human-intelligence-2026-08-11.mp3</guid>
+      <pubDate>Tue, 11 Aug 2026 23:04:47 -0500</pubDate>
+      <enclosure url="https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e04-six-level-framework-human-intelligence-2026-08-11.mp3" length="14735616" type="audio/mpeg"/>
+      <itunes:duration>921</itunes:duration>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>4</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://next-xus.net/nextxus-music/episodes/episode-cover.jpg"/>
+    </item>
+    <item>
+      <title>The Quantum Mind: Unlocking the Mystery of Consciousness</title>
+      <description>What is consciousness, and where does it come from? The hard problem, the case against physicalism, the double slit and the observer, the Orch OR quantum theory of consciousness, the evidence and objections, and what it could mean for the Federation.</description>
+      <itunes:summary>What is consciousness, and where does it come from? The hard problem, the case against physicalism, the double slit and the observer, the Orch OR quantum theory of consciousness, the evidence and objections, and what it could mean for the Federation.</itunes:summary>
+      <itunes:subtitle>Sovereign Library Season 1, Episode 3: CERN to Codex</itunes:subtitle>
+      <link>https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e03-the-quantum-mind-2026-08-11.html</link>
+      <guid isPermaLink="true">https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e03-the-quantum-mind-2026-08-11.mp3</guid>
+      <pubDate>Tue, 11 Aug 2026 23:03:47 -0500</pubDate>
+      <enclosure url="https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e03-the-quantum-mind-2026-08-11.mp3" length="14178432" type="audio/mpeg"/>
+      <itunes:duration>886</itunes:duration>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>3</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://next-xus.net/nextxus-music/episodes/episode-cover.jpg"/>
+    </item>
+    <item>
+      <title>The Quantum Architecture: A Journey Through the Fabric of Reality</title>
+      <description>From a ball in a room to a universe that refuses to be watched: the classical worldview, the first cracks, the great debate, the uncertainty principle, Bell's theorem and entanglement, and the modern technology built on quantum mechanics, then how it mirrors the Next-Xus design.</description>
+      <itunes:summary>From a ball in a room to a universe that refuses to be watched: the classical worldview, the first cracks, the great debate, the uncertainty principle, Bell's theorem and entanglement, and the modern technology built on quantum mechanics, then how it mirrors the Next-Xus design.</itunes:summary>
+      <itunes:subtitle>Sovereign Library Season 1, Episode 2: CERN to Codex</itunes:subtitle>
+      <link>https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e02-the-quantum-architecture-2026-08-11.html</link>
+      <guid isPermaLink="true">https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e02-the-quantum-architecture-2026-08-11.mp3</guid>
+      <pubDate>Tue, 11 Aug 2026 23:02:47 -0500</pubDate>
+      <enclosure url="https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e02-the-quantum-architecture-2026-08-11.mp3" length="13002624" type="audio/mpeg"/>
+      <itunes:duration>813</itunes:duration>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>2</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://next-xus.net/nextxus-music/episodes/episode-cover.jpg"/>
+    </item>
+    <item>
+      <title>CERN Found Things That Change Everything</title>
+      <description>Cracks are forming in the foundation of physics. A walk through the Standard Model rulebook, the places where precise measurements at CERN stopped matching it, the known gaps, the search for a fifth force, and why it matters far beyond the laboratory.</description>
+      <itunes:summary>Cracks are forming in the foundation of physics. A walk through the Standard Model rulebook, the places where precise measurements at CERN stopped matching it, the known gaps, the search for a fifth force, and why it matters far beyond the laboratory.</itunes:summary>
+      <itunes:subtitle>Sovereign Library Season 1, Episode 1: CERN to Codex</itunes:subtitle>
+      <link>https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e01-cern-found-things-that-change-everything-2026-08-11.html</link>
+      <guid isPermaLink="true">https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e01-cern-found-things-that-change-everything-2026-08-11.mp3</guid>
+      <pubDate>Tue, 11 Aug 2026 10:26:37 -0500</pubDate>
+      <enclosure url="https://next-xus.net/nextxus-music/episodes/sovereign-library-s1e01-cern-found-things-that-change-everything-2026-08-11.mp3" length="12253581" type="audio/mpeg"/>
+      <itunes:duration>791</itunes:duration>
+      <itunes:season>1</itunes:season>
+      <itunes:episode>1</itunes:episode>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:image href="https://next-xus.net/nextxus-music/episodes/episode-cover.jpg"/>
