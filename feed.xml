@@ -2,8 +2,8 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>NextXus Music</title>
-  <link>https://keywebco.github.io/nextxus-music/</link>
-  <atom:link href="https://keywebco.github.io/nextxus-music/feed.xml" rel="self" type="application/rss+xml"/>
+  <link>https://next-xus.net/nextxus-music/</link>
+  <atom:link href="https://next-xus.net/nextxus-music/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Voices AI songs from the NextXus HumanCodex Federation.</description>
   <language>en-us</language>
   <lastBuildDate>Thu, 01 Oct 2026 00:00:00 +0000</lastBuildDate>

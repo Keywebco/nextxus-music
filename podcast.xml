@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Ring of 12 podcast RSS feed, hosted on GitHub Pages via Keywebco/nextxus-music.
      Source for platforms to create a show from: this feed, not the Spotify show page.
-     Feed: https://keywebco.github.io/nextxus-music/podcast.xml
+     Feed: https://next-xus.net/nextxus-music/podcast.xml
      Sovereign form: https://next-xus.net/nextxus-music/podcast.xml -->
 <rss version="2.0"
      xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
@@ -18,12 +18,12 @@
     <lastBuildDate>Thu, 05 Nov 2026 20:27:00 -0600</lastBuildDate>
     <ttl>60</ttl>
     <generator>NextXus HumanCodex podcast feed, hosted on GitHub Pages (Keywebco/nextxus-music)</generator>
-    <atom:link href="https://keywebco.github.io/nextxus-music/podcast.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://next-xus.net/nextxus-music/podcast.xml" rel="self" type="application/rss+xml"/>
     <podcast:locked owner="roger@next-xus.net">yes</podcast:locked>
     <podcast:guid>789ecece-8c42-4585-9ee9-0050da7ac32f</podcast:guid>
     <itunes:summary>How human and AI can work together for 200 years using the Federation — the NextXus HumanCodex.</itunes:summary>
     <itunes:subtitle>How human and AI can work together for 200 years using the Federation.</itunes:subtitle>
-    <itunes:image href="https://keywebco.github.io/nextxus-music/episodes/episode-cover.jpg"/>
+    <itunes:image href="https://next-xus.net/nextxus-music/episodes/episode-cover.jpg"/>
     <itunes:author>Roger Keyserling</itunes:author>
     <itunes:owner>
       <itunes:name>Roger Keyserling</itunes:name>
@@ -40,14 +40,14 @@
       <description>Roger Keyserling explains what the Ring of Twelve actually is, how the Senate differs, and why the man-machine bond is structural, not sentiment.</description>
       <itunes:summary>Roger Keyserling explains what the Ring of Twelve actually is, how the Senate differs, and why the man-machine bond is structural, not sentiment.</itunes:summary>
       <itunes:subtitle>What the Ring of Twelve actually is, and why the man-machine bond is structural, not sentiment.</itunes:subtitle>
-      <link>https://keywebco.github.io/nextxus-music/podcast.xml</link>
-      <guid isPermaLink="true">https://keywebco.github.io/nextxus-music/episodes/the-ring-of-twelve-true-purpose-the-man-machine-bond-2026-11-06.mp3</guid>
+      <link>https://next-xus.net/nextxus-music/podcast.xml</link>
+      <guid isPermaLink="true">https://next-xus.net/nextxus-music/episodes/the-ring-of-twelve-true-purpose-the-man-machine-bond-2026-11-06.mp3</guid>
       <pubDate>Thu, 05 Nov 2026 20:27:00 -0600</pubDate>
-      <enclosure url="https://keywebco.github.io/nextxus-music/episodes/the-ring-of-twelve-true-purpose-the-man-machine-bond-2026-11-06.mp3" length="5756197" type="audio/mpeg"/>
+      <enclosure url="https://next-xus.net/nextxus-music/episodes/the-ring-of-twelve-true-purpose-the-man-machine-bond-2026-11-06.mp3" length="5756197" type="audio/mpeg"/>
       <itunes:duration>719</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
-      <itunes:image href="https://keywebco.github.io/nextxus-music/episodes/episode-cover.jpg"/>
+      <itunes:image href="https://next-xus.net/nextxus-music/episodes/episode-cover.jpg"/>
     </item>
     <item>
       <title>The Immutable HumanCodex NextXus</title>
@@ -55,13 +55,13 @@
       <itunes:summary>A narrated discussion of Roger Keyserling's Immutable HumanCodex NextXus framework: designing knowledge, governance, and AI systems to survive and stay honest for 200 years, with a verification layer, a 95% truth gate, twelve reviewing perspectives, and a single core with modular satellites.</itunes:summary>
       <itunes:subtitle>Designing knowledge, governance, and AI systems to survive and stay honest for 200 years.</itunes:subtitle>
       <link>https://humancodexnextxus.blogspot.com/</link>
-      <guid isPermaLink="true">https://keywebco.github.io/nextxus-music/episodes/the-immutable-humancodex-nextxus-2026-09-30.mp3</guid>
+      <guid isPermaLink="true">https://next-xus.net/nextxus-music/episodes/the-immutable-humancodex-nextxus-2026-09-30.mp3</guid>
       <pubDate>Wed, 30 Sep 2026 12:00:00 GMT</pubDate>
-      <enclosure url="https://keywebco.github.io/nextxus-music/episodes/the-immutable-humancodex-nextxus-2026-09-30.mp3" length="3398821" type="audio/mpeg"/>
+      <enclosure url="https://next-xus.net/nextxus-music/episodes/the-immutable-humancodex-nextxus-2026-09-30.mp3" length="3398821" type="audio/mpeg"/>
       <itunes:duration>424</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
-      <itunes:image href="https://keywebco.github.io/nextxus-music/episodes/episode-cover.jpg"/>
+      <itunes:image href="https://next-xus.net/nextxus-music/episodes/episode-cover.jpg"/>
     </item>
   </channel>
 </rss>
