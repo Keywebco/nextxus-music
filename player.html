@@ -40,6 +40,13 @@ body.embed header.top, body.embed footer{display:none}
 body.embed{padding:.5rem}
 body.embed .nx-player-wrap{padding:0}
 body.embed #banner,body.embed #spotify{display:none}
+#lyricbox{display:none;margin-bottom:1rem}
+#lyricbox.on{display:block}
+#lyricvideo{width:100%;aspect-ratio:16/9;background:#000;border-radius:.8rem;border:1px solid var(--line);display:block}
+#lyricbar{display:flex;align-items:center;gap:.6rem;margin-top:.5rem;color:var(--dim);font-size:.85rem}
+#lyricseek{flex:1;accent-color:var(--green)}
+#lyricnote{color:var(--dim);font-size:.8rem;margin:.25rem 0 0}
+body.embed #lyricbox{margin-bottom:.5rem}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style id="nx-align">
@@ -64,6 +71,11 @@ body.nx-theme #fedChatSend{background:var(--nx-gold,#f2c14e);color:var(--nx-on-g
 <p class="sub">Roger's playlist — streamed free from GitHub. Tap any song to play.</p>
 </header>
 <video id="banner" autoplay muted loop playsinline style="width:100%;border-radius:.8rem;border:1px solid var(--line);display:block;margin-bottom:1rem"></video>
+<div id="lyricbox" aria-label="Lyric video">
+  <video id="lyricvideo" preload="none" playsinline></video>
+  <div id="lyricbar"><span id="lyrictime">0:00</span><input id="lyricseek" type="range" min="0" max="1000" value="0" aria-label="Seek in lyric video"><span id="lyricdur">0:00</span></div>
+  <p id="lyricnote">Lyric video plays with the song &mdash; one audio track.</p>
+</div>
 <div id="nowplaying">
   <div class="label">Now playing</div>
   <div class="title" id="nptitle">Pick a song below</div>
@@ -82,6 +94,7 @@ body.nx-theme #fedChatSend{background:var(--nx-gold,#f2c14e);color:var(--nx-on-g
 <footer><a href="./">Back to NextXus Music</a> &middot; Songs by Roger Keyserling and AI<br>We also have these here: the <a href="https://next-xus.net/nextxus-tools/">Federation tools page</a> and the <a href="https://next-xus.info/guides-index.html">Free AI Guides</a>. This player is listed on the tools page. New there, 2026-11-05: twelve DeepAI tools, including the <a href="https://deepai.org/music">DeepAI Music Generator</a>. New there, 2026-11-06: seven everyday utilities — text tools, calculator, unit converter, color picker, code beautifier, randomizer, and image resize &amp; crop — all in the visitor&rsquo;s browser. New there, 2026-11-08: the <a href="https://next-xus.net/nextxus-tools/real-agency-kit.html">Real Agency Kit</a> — the Votel jobs, for $0, as files you own (<a href="https://next-xus.net/nextxus-tools/real-agency-kit-manual.html">manual</a>).</footer>
 </div>
 <audio id="audio" preload="none"></audio>
+<script src="lyric-videos.js"></script>
 <script>
 if (new URLSearchParams(location.search).get("embed") === "1") document.body.classList.add("embed");
 var RELEASE_TAG = "playlist-v1";
@@ -93,6 +106,26 @@ var nptitle = document.getElementById("nptitle");
 var playbtn = document.getElementById("playbtn");
 var list = document.getElementById("tracklist");
 
+// Songs that have a finished lyric video play it (with its own audio) in place of the banner.
+var LYRIC_VIDEOS = { "Hot Dark Side": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v1/hot-dark-side-lyric-video.mp4" };
+// Batch 2026-12-09: lyric videos keyed by song FILE (titles repeat), filled by lyric-videos.js.
+var LYRIC_BY_FILE = window.LYRIC_BY_FILE || {};
+function lyricFor(t) { return LYRIC_BY_FILE[t.file] || (t.file === "hot-dark-side-5f14f598.mp3" ? LYRIC_VIDEOS["Hot Dark Side"] : null); }
+var banner = document.getElementById("banner");
+var lyricbox = document.getElementById("lyricbox");
+var lyricvideo = document.getElementById("lyricvideo");
+var lyricseek = document.getElementById("lyricseek");
+var lyrictime = document.getElementById("lyrictime");
+var lyricdur = document.getElementById("lyricdur");
+var useLyric = false;
+function fmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); }
+function cur() { return useLyric ? lyricvideo : audio; }
+function stopLyric() {
+  useLyric = false;
+  lyricvideo.pause(); lyricvideo.removeAttribute("src"); lyricvideo.load();
+  lyricbox.classList.remove("on");
+  banner.style.display = "";
+}
 function render() {
   list.innerHTML = "";
   tracks.forEach(function(t, i) {
@@ -101,6 +134,11 @@ function render() {
     var n = document.createElement("span"); n.className = "n"; n.textContent = (i + 1) + ".";
     var tt = document.createElement("span"); tt.className = "t"; tt.textContent = t.title;
     li.appendChild(n); li.appendChild(tt);
+    if (lyricFor(t)) {
+      var lv = document.createElement("span"); lv.textContent = "lyric video";
+      lv.style.cssText = "color:var(--green);font-size:.8rem;white-space:nowrap";
+      li.appendChild(lv);
+    }
     if (t.voices_url) {
       var a = document.createElement("a"); a.href = t.voices_url; a.textContent = "song page";
       a.target = "_blank"; a.rel = "noopener";
@@ -113,8 +151,22 @@ function render() {
 }
 function play(i) {
   idx = (i + tracks.length) % tracks.length;
-  audio.src = ASSET_BASE + encodeURIComponent(tracks[idx].file);
-  audio.play();
+  var lv = lyricFor(tracks[idx]);
+  audio.pause();
+  if (lv) {
+    // Lyric video carries the song's audio: silence the audio element so nothing plays twice.
+    audio.removeAttribute("src"); audio.load();
+    useLyric = true;
+    banner.style.display = "none";
+    lyricbox.classList.add("on");
+    lyricvideo.muted = false;
+    lyricvideo.src = lv;
+    lyricvideo.play();
+  } else {
+    stopLyric();
+    audio.src = ASSET_BASE + encodeURIComponent(tracks[idx].file);
+    audio.play();
+  }
   nptitle.textContent = tracks[idx].title;
   playbtn.innerHTML = "&#10074;&#10074; Pause";
   render();
@@ -124,9 +176,20 @@ function play(i) {
 }
 function toggle() {
   if (idx < 0) { play(0); return; }
-  if (audio.paused) { audio.play(); playbtn.innerHTML = "&#10074;&#10074; Pause"; }
-  else { audio.pause(); playbtn.innerHTML = "&#9654; Play"; }
+  var m = cur();
+  if (m.paused) { m.play(); playbtn.innerHTML = "&#10074;&#10074; Pause"; }
+  else { m.pause(); playbtn.innerHTML = "&#9654; Play"; }
 }
+lyricvideo.addEventListener("timeupdate", function() {
+  lyrictime.textContent = fmt(lyricvideo.currentTime);
+  if (lyricvideo.duration && !lyricseek.dataset.drag) lyricseek.value = Math.round(1000 * lyricvideo.currentTime / lyricvideo.duration);
+});
+lyricvideo.addEventListener("loadedmetadata", function() { lyricdur.textContent = fmt(lyricvideo.duration); });
+lyricvideo.addEventListener("ended", function(){ play(idx + 1); });
+lyricvideo.addEventListener("click", toggle);
+lyricseek.addEventListener("pointerdown", function(){ lyricseek.dataset.drag = "1"; });
+lyricseek.addEventListener("change", function(){ delete lyricseek.dataset.drag; });
+lyricseek.addEventListener("input", function() { if (lyricvideo.duration) lyricvideo.currentTime = lyricvideo.duration * lyricseek.value / 1000; });
 playbtn.addEventListener("click", toggle);
 document.getElementById("prevbtn").addEventListener("click", function(){ play(idx < 0 ? 0 : idx - 1); });
 document.getElementById("nextbtn").addEventListener("click", function(){ play(idx < 0 ? 0 : idx + 1); });
