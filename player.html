@@ -68,21 +68,27 @@ body.nx-theme #fedChatSend{background:var(--nx-gold,#f2c14e);color:var(--nx-on-g
    Revised after the Rule 9 checks by Work Monitor and Commit Sentinel:
    - Prev/Play/Next stay on one row and inside the stage (the Play button grows to "Pause" while playing).
    - The sticky stage stays sticky at every screen height.
-   - On screens up to 900px tall the video area (banner, or the lyric box with its seek bar) is capped
-     so the whole stage, buttons included, fits the screen. */
+   - On screens up to 900px tall the video is capped so the whole stage fits the screen, but never
+     below 120px (100px on screens under 520px tall). Caps use px and vh, not rem, because the page
+     base font is 22px. On short screens the "Now playing" box and spacing shrink instead of the video.
+   - Wide screens (1280px and up): the left column is about 30%, a little over a quarter. */
 body:not(.embed) #stage{background:var(--bg)}
 body:not(.embed) #stage #banner,body:not(.embed) #stage #lyricvideo{object-fit:contain;background:#000}
 /* One row of buttons: three columns, each at least as wide as its label (Play becomes Pause while playing). */
-body:not(.embed) #stage #controls{display:grid;grid-template-columns:repeat(3,minmax(min-content,1fr));gap:.5rem}
-body:not(.embed) #stage #controls button{min-width:0;max-width:100%;white-space:nowrap;padding-left:.4rem;padding-right:.4rem}
+body:not(.embed) #stage #controls{display:grid;grid-template-columns:repeat(3,minmax(min-content,1fr));gap:6px}
+body:not(.embed) #stage #controls button{min-width:0;max-width:100%;white-space:nowrap;padding-left:4px;padding-right:4px}
 @media (min-width:900px),(min-width:560px) and (orientation:landscape){
   body:not(.embed) .nx-player-wrap{max-width:78rem}
-  body:not(.embed) main#main{display:grid;grid-template-columns:minmax(19rem,37%) 1fr;column-gap:1.5rem;align-items:start}
+  body:not(.embed) main#main{display:grid;grid-template-columns:minmax(16rem,30%) 1fr;column-gap:1.5rem;align-items:start}
   body:not(.embed) main#main>header.top{grid-column:1/-1}
   body:not(.embed) #stage{grid-column:1;grid-row:2/span 3;position:sticky;top:1rem}
   body:not(.embed) #tracklist,body:not(.embed) #spotify{grid-column:2}
   body:not(.embed) #tracklist{grid-row:2}
   body:not(.embed) #spotify{grid-row:3}
+  body:not(.embed) #stage #controls button{font-size:22px}
+}
+@media (min-width:1280px){
+  body:not(.embed) #stage #controls{gap:8px}
 }
 @media (max-width:899px) and (orientation:portrait),(max-width:559px){
   body:not(.embed) #stage{position:sticky;top:0;z-index:20;padding:.4rem 0 .5rem;box-shadow:0 .6rem .8rem -.4rem rgba(0,0,0,.85)}
@@ -92,36 +98,37 @@ body:not(.embed) #stage #controls button{min-width:0;max-width:100%;white-space:
   body:not(.embed) #stage #nowplaying{padding:.25rem .7rem;margin-bottom:.3rem}
   body:not(.embed) #stage #nowplaying .label{display:none}
   body:not(.embed) #stage #nowplaying .title{font-size:1rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  body:not(.embed) #stage #controls{margin-bottom:0}
-  body:not(.embed) #stage #controls button{font-size:1rem;padding-top:.35rem;padding-bottom:.35rem}
+  body:not(.embed) #stage #controls{margin-bottom:0;gap:4px}
+  body:not(.embed) #stage #controls button{font-size:18px;padding:6px 2px}
 }
-/* Screens up to 900px tall: cap the video area so the stage fits the screen, lyric box included.
-   Before scrolling, the page header sits above the stage, so the cap leaves room for it too. */
+/* Screens 520-900px tall: cap the video so the stage fits, but keep it at least 120px tall. */
 @media (min-height:520px) and (max-height:900px){
-  body:not(.embed) #stage #banner,body:not(.embed) #stage #lyricvideo{max-height:calc(100vh - 27rem);width:100%}
+  body:not(.embed) #stage #banner,body:not(.embed) #stage #lyricvideo{max-height:max(120px,calc(100vh - 530px));width:100%}
   body:not(.embed) #stage #lyricnote{display:none}
   body:not(.embed) #stage #lyricbox{margin-bottom:.4rem}
   body:not(.embed) #stage #lyricbar{margin-top:.25rem}
 }
-/* Mid-width screens 701-900px tall: slightly smaller button text so Prev, Pause and Next fit one row. */
-@media (min-width:900px) and (max-width:1399px) and (min-height:701px) and (max-height:900px){
-  body:not(.embed) #stage #controls button{font-size:1.2rem;padding-left:.2rem;padding-right:.2rem}
-}
-@media (min-height:520px) and (max-height:700px){
-  body:not(.embed) #stage #nowplaying{padding:.4rem .8rem;margin-bottom:.5rem}
+/* Screens 520-660px tall: shrink the "Now playing" box and spacing, not the video. */
+@media (min-height:520px) and (max-height:660px){
+  body:not(.embed) #stage #banner{margin-bottom:8px !important}
+  body:not(.embed) #stage #lyricbox{margin-bottom:6px}
+  body:not(.embed) #stage #lyricbar{margin-top:4px}
+  body:not(.embed) #stage #nowplaying{padding:4px 12px;margin-bottom:6px}
+  body:not(.embed) #stage #nowplaying .label{display:none}
+  body:not(.embed) #stage #nowplaying .title{font-size:20px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   body:not(.embed) #stage #controls{margin-bottom:0}
-  body:not(.embed) #stage #controls button{font-size:1.1rem;padding-top:.5rem;padding-bottom:.5rem}
+  body:not(.embed) #stage #controls button{font-size:20px;padding-top:8px;padding-bottom:8px}
 }
-/* Short screens (under 520px, e.g. landscape phones): smaller video and compact controls; still sticky. */
+/* Short screens (under 520px, e.g. landscape phones): compact controls; video at least 100px; still sticky. */
 @media (max-height:519px){
   body:not(.embed) #stage{padding:0;box-shadow:none}
-  body:not(.embed) #stage #banner,body:not(.embed) #stage #lyricvideo{max-height:16vh;width:100%;margin-bottom:.3rem !important}
+  body:not(.embed) #stage #banner,body:not(.embed) #stage #lyricvideo{max-height:max(100px,16vh);width:100%;margin-bottom:4px !important}
   body:not(.embed) #stage #lyricnote{display:none}
   body:not(.embed) #stage #nowplaying{display:none}
-  body:not(.embed) #stage #lyricbox{margin-bottom:.25rem}
-  body:not(.embed) #stage #lyricbar{margin-top:.2rem}
+  body:not(.embed) #stage #lyricbox{margin-bottom:4px}
+  body:not(.embed) #stage #lyricbar{margin-top:2px}
   body:not(.embed) #stage #controls{margin-bottom:0}
-  body:not(.embed) #stage #controls button{font-size:1rem;padding-top:.35rem;padding-bottom:.35rem}
+  body:not(.embed) #stage #controls button{font-size:18px;padding-top:4px;padding-bottom:4px}
 }
 body:not(.embed) ol#tracklist li{flex-wrap:wrap}
 body:not(.embed) ol#tracklist li .t{flex:1 1 60%}
