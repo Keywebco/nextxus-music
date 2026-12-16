@@ -61,6 +61,38 @@ body.nx-theme #fedGuidePanel a{color:var(--nx-link,#a9ddff)}
 body.nx-theme #fedChatList .fedChatMsg b{color:var(--nx-gold,#f2c14e)}
 body.nx-theme #fedChatSend{background:var(--nx-gold,#f2c14e);color:var(--nx-on-gold,#111111)}
 </style>
+<style id="nx-sticky-stage">
+/* Dec 15, 2026, Pontus tweak order 1 (Roger's observation): the video stays with the listener.
+   Dimensions and position only: no change to songs, words, or controls. */
+#stage{background:var(--bg)}
+#stage #banner,#stage #lyricvideo{object-fit:contain;background:#000}
+@media (min-width:900px),(min-width:560px) and (orientation:landscape){
+  .nx-player-wrap{max-width:78rem}
+  main#main{display:grid;grid-template-columns:minmax(11rem,30%) 1fr;column-gap:1.5rem;align-items:start}
+  main#main>header.top{grid-column:1/-1}
+  #stage{grid-column:1;grid-row:2/span 3;position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}
+  #tracklist,#spotify{grid-column:2}
+  #tracklist{grid-row:2}
+  #spotify{grid-row:3}
+}
+@media (max-width:899px) and (orientation:portrait),(max-width:559px){
+  #stage{position:sticky;top:0;z-index:20;padding:.4rem 0 .5rem;box-shadow:0 .6rem .8rem -.4rem rgba(0,0,0,.85)}
+  #stage #banner,#stage #lyricvideo{max-height:20vh;width:100%;margin-bottom:.3rem !important}
+  #stage #lyricbox{margin-bottom:.3rem}
+  #stage #lyricnote{display:none}
+  #stage #nowplaying{padding:.25rem .7rem;margin-bottom:.3rem}
+  #stage #nowplaying .label{display:none}
+  #stage #nowplaying .title{font-size:1rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #stage #controls{margin-bottom:0;gap:.5rem}
+  #stage #controls button{font-size:1rem;padding:.35rem .4rem}
+}
+@media all{
+  ol#tracklist li{flex-wrap:wrap}
+  ol#tracklist li .t{flex:1 1 60%}
+  ol#tracklist li a{margin-left:0}
+}
+body.embed #stage{position:static}
+</style>
 </head>
 <body class="nx-theme" data-nx-site="music">
 <noscript><div class="nx-bar"><nav class="nx-bar-inner" aria-label="Next-Xus Federation"><a class="nx-brand" href="https://next-xus.net/"><span class="nx-mark" aria-hidden="true">NX</span>Next-Xus Federation</a><ul class="nx-links"><li><a href="https://next-xus.net/">Home</a></li><li><a href="https://next-xus.org/">Codex</a></li><li><a href="https://next-xus.net/dragon/">Dragons</a></li><li><a href="https://next-xus.net/nextxus-music/" aria-current="page">Music</a></li><li><a href="https://next-xus.biz/">Business</a></li><li><a href="https://next-xus.info/">Info</a></li></ul></nav></div></noscript>
@@ -70,6 +102,7 @@ body.nx-theme #fedChatSend{background:var(--nx-gold,#f2c14e);color:var(--nx-on-g
 <h1>&#127925; Next-Xus Music Player</h1>
 <p class="sub">Roger's playlist — streamed free from GitHub. Tap any song to play.</p>
 </header>
+<div id="stage" aria-label="Video and controls">
 <video id="banner" autoplay muted loop playsinline style="width:100%;border-radius:.8rem;border:1px solid var(--line);display:block;margin-bottom:1rem"></video>
 <div id="lyricbox" aria-label="Lyric video">
   <video id="lyricvideo" preload="none" playsinline></video>
@@ -84,6 +117,7 @@ body.nx-theme #fedChatSend{background:var(--nx-gold,#f2c14e);color:var(--nx-on-g
   <button id="prevbtn" aria-label="Prev, previous song">&#9198; Prev</button>
   <button id="playbtn" aria-label="Play or pause">&#9654; Play</button>
   <button id="nextbtn" aria-label="Next">Next &#9197;</button>
+</div>
 </div>
 <ol id="tracklist"></ol>
 <section id="spotify" aria-labelledby="spotify-heading">
