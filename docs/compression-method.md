@@ -74,13 +74,13 @@ Source: lossless master, 2,150,336,927 bytes. The plain render (the old settings
 |---|---:|---:|---:|---:|---:|---:|
 | h264-crf20 | 91.2 | 3110 | 44.27 | 43.60 | 0.989952 | 81 |
 | h264-crf23 | 64.9 | 2168 | 42.49 | 41.81 | 0.986403 | 76 |
-| h264-crf26 | 47.2 | 1530 | 40.65 | 39.92 | 0.981266 | 64 |
+| h264-crf26 | 47.2 | 1531 | 40.65 | 39.92 | 0.981267 | 60 |
 | h264-crf29 | 35.1 | 1099 | 38.78 | 37.95 | 0.974111 | 64 |
 | vp9-crf32 | 70.2 | 2387 | 43.09 | 42.47 | 0.985919 | 167 |
 | vp9-crf38 | 46.8 | 1550 | 41.08 | 40.41 | 0.980148 | 162 |
 | av1-crf30 | 58.7 | 1942 | 44.15 | 43.51 | 0.988668 | 74 |
 | av1-crf36 | 40.6 | 1297 | 42.62 | 41.91 | 0.985192 | 71 |
-| av1-crf42 | 29.4 | 892 | 41.17 | 40.40 | 0.980953 | 78 |
+| av1-crf42 | 29.4 | 892 | 41.17 | 40.40 | 0.980959 | 68 |
 
 Chosen: **AV1 crf 42, 29.4 MB** (41.17 dB, SSIM 0.981) for browsers that play AV1, and **H.264 crf 26, 47.2 MB**
 (40.65 dB, SSIM 0.981) as the fallback for every browser. H.264 crf 29 (35.1 MB) was rejected: 38.78 dB is under 40 dB.
@@ -121,9 +121,23 @@ Encode times were measured on the Federation build box (8 CPU threads), one enco
 - Song: "The Earth Looks Right" (Roger Keyserling), from the Drive folder "MUSIC CENTER - my picks"
   (The_Earth_Looks_Right_VoicesAI_160237_04112026.mp3). It was not in the player; the other unpublished songs in
   that folder are love songs, and this one is about space and the Earth.
-- Words: no written lyrics were found in Drive, so the vocals were separated (Demucs htdemucs) and transcribed with
-  word timestamps (faster-whisper medium). Every line was checked against the transcription on the separated vocals
-  and on the full mix, and aligned to the singing. 34 lines, all matched.
+- Words: no written lyrics were found in Drive at first, so the vocals were separated (Demucs htdemucs) and
+  transcribed with word timestamps (faster-whisper medium). Every line was checked against the transcription on the
+  separated vocals and on the full mix, and aligned to the singing. 34 lines, all matched.
+- Lyric re-check (Dec 17, about 10:00 AM CT): the MP3 carries written lyrics in its ID3 lyrics-eng tag. Compared word by
+  word with the captions, it differs in 6 places. Each was re-transcribed from short windows of the separated vocals
+  and the full mix with faster-whisper large-v3. Captions follow what is sung; where the singing is ambiguous, the
+  tag text is used.
+  - "The Earth looks right" is sung twice after the first chorus (about 63 s and 71 s); shown twice.
+  - "coast fall" (about 104 s): large-v3 hears "fall" on vocals and mix. Kept "fall".
+  - "a minute's stretch" (about 108 s): large-v3 hears "a minute's". Kept "a minute's stretch".
+  - "Go, go, little capsule" (about 113 s): large-v3 hears two "go". Kept "Go, go".
+  - "wide and calm" (about 151 s): unclear (medium hears "calm", large-v3 gives no clear word). Changed to the tag
+    text "wide and kind", which rhymes with "unwind".
+  - "The small blue world" (about 200 s): large-v3 hears "a small" on the vocals. Changed to "A small blue world",
+    which is also the tag text.
+  The video was re-rendered and the H.264 crf 26 and AV1 crf 42 copies re-encoded with the same commands; the other
+  rows of the table above are from the first render, before this two-line caption change.
 - Picture: the same renderer and look as the Next-Xus and Gate Directives lyric videos (PR #30): big words with a
   dark band, varied backgrounds from Roger's own branded art (crest, Ring of 12, eye ring, purple ring, Agent Zero,
   Human Codex lightning title, golden book, lightning tree, ring portal, logo video), the Federation dragons, and

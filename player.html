@@ -245,7 +245,7 @@ function play(i) {
     lyricbox.classList.add("on");
     lyricvideo.muted = false;
     lyricvideo.src = lyricSrc(tracks[idx], lv);
-    lyricvideo.play();
+    lyricvideo.play().catch(function(){});
   } else {
     stopLyric();
     audio.src = ASSET_BASE + encodeURIComponent(tracks[idx].file);
@@ -268,7 +268,7 @@ lyricvideo.addEventListener("error", function() {
   // The AV1 copy did not load here: switch to the H.264 MP4 of the same video.
   var f = lyricvideo.dataset.fallback;
   if (useLyric && f && lyricvideo.getAttribute("src") && lyricvideo.getAttribute("src") !== f) {
-    delete lyricvideo.dataset.fallback; lyricvideo.src = f; lyricvideo.play();
+    delete lyricvideo.dataset.fallback; lyricvideo.src = f; lyricvideo.play().catch(function(){});
   }
 });
 lyricvideo.addEventListener("timeupdate", function() {
