@@ -91,5 +91,11 @@ window.LYRIC_BY_FILE = {
  "Sixty_and_Still_in_the_Game.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/90-rotation-lyric-video.mp4",
  // Dec 17 2026: two new songs (Next-Xus, the shield song; Next-Xus Gate Directives, the 73 directive titles). Words checked against the singing.
  "next-xus.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/next-xus-lyric-video.mp4",
- "next-xus-gate-directives.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/next-xus-gate-directives-lyric-video.mp4"
+ "next-xus-gate-directives.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/next-xus-gate-directives-lyric-video.mp4",
+ // Dec 17 2026: The Earth Looks Right. H.264 MP4 plays everywhere (fallback); the smaller AV1 MP4 is used only where the browser can play AV1.
+ "the-earth-looks-right.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/the-earth-looks-right-lyric-video.mp4"
+};
+// Optional smaller AV1 copies (same video, same audio). See docs/compression-method.md.
+window.LYRIC_AV1_BY_FILE = {
+ "the-earth-looks-right.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/the-earth-looks-right-lyric-video-av1.mp4"
 };
