@@ -97,5 +97,7 @@ window.LYRIC_BY_FILE = {
 };
 // Optional smaller AV1 copies (same video, same audio). See docs/compression-method.md.
 window.LYRIC_AV1_BY_FILE = {
+ "next-xus.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/next-xus-lyric-video-av1.mp4",
+ "next-xus-gate-directives.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/next-xus-gate-directives-lyric-video-av1.mp4",
  "the-earth-looks-right.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/the-earth-looks-right-lyric-video-av1.mp4"
 };
