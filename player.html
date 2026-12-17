@@ -186,6 +186,15 @@ var LYRIC_VIDEOS = { "Hot Dark Side": "https://github.com/Keywebco/nextxus-music
 // Batch 2026-12-09: lyric videos keyed by song FILE (titles repeat), filled by lyric-videos.js.
 var LYRIC_BY_FILE = window.LYRIC_BY_FILE || {};
 function lyricFor(t) { return LYRIC_BY_FILE[t.file] || (t.file === "hot-dark-side-5f14f598.mp3" ? LYRIC_VIDEOS["Hot Dark Side"] : null); }
+// Dec 17 2026 (docs/compression-method.md): a song may also have a smaller AV1 copy of its lyric video.
+// Use it only when this browser says it can surely play AV1; otherwise, or if it fails to load, use the H.264 MP4.
+var LYRIC_AV1_BY_FILE = window.LYRIC_AV1_BY_FILE || {};
+var AV1_TYPE = 'video/mp4; codecs="av01.0.05M.08"';
+function lyricSrc(t, h264) {
+  var a = LYRIC_AV1_BY_FILE[t.file];
+  if (a && document.createElement("video").canPlayType(AV1_TYPE) === "probably") { lyricvideo.dataset.fallback = h264; return a; }
+  delete lyricvideo.dataset.fallback; return h264;
+}
 var banner = document.getElementById("banner");
 var lyricbox = document.getElementById("lyricbox");
 var lyricvideo = document.getElementById("lyricvideo");
@@ -235,7 +244,7 @@ function play(i) {
     banner.style.display = "none";
     lyricbox.classList.add("on");
     lyricvideo.muted = false;
-    lyricvideo.src = lv;
+    lyricvideo.src = lyricSrc(tracks[idx], lv);
     lyricvideo.play();
   } else {
     stopLyric();
@@ -255,6 +264,13 @@ function toggle() {
   if (m.paused) { m.play(); playbtn.innerHTML = "&#10074;&#10074; Pause"; }
   else { m.pause(); playbtn.innerHTML = "&#9654; Play"; }
 }
+lyricvideo.addEventListener("error", function() {
+  // The AV1 copy did not load here: switch to the H.264 MP4 of the same video.
+  var f = lyricvideo.dataset.fallback;
+  if (useLyric && f && lyricvideo.getAttribute("src") && lyricvideo.getAttribute("src") !== f) {
+    delete lyricvideo.dataset.fallback; lyricvideo.src = f; lyricvideo.play();
+  }
+});
 lyricvideo.addEventListener("timeupdate", function() {
   lyrictime.textContent = fmt(lyricvideo.currentTime);
   if (lyricvideo.duration && !lyricseek.dataset.drag) lyricseek.value = Math.round(1000 * lyricvideo.currentTime / lyricvideo.duration);
