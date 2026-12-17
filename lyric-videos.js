@@ -88,5 +88,8 @@ window.LYRIC_BY_FILE = {
  "city_lights_flicker.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/87-rotation-lyric-video.mp4",
  "Feel_the_heat_on_you.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/88-rotation-lyric-video.mp4",
  "dance_on_body.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/89-rotation-lyric-video.mp4",
- "Sixty_and_Still_in_the_Game.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/90-rotation-lyric-video.mp4"
+ "Sixty_and_Still_in_the_Game.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/90-rotation-lyric-video.mp4",
+ // Dec 17 2026: two new songs (Next-Xus, the shield song; Next-Xus Gate Directives, the 73 directive titles). Words checked against the singing.
+ "next-xus.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/next-xus-lyric-video.mp4",
+ "next-xus-gate-directives.mp3": "https://github.com/Keywebco/nextxus-music/releases/download/lyric-videos-v2/next-xus-gate-directives-lyric-video.mp4"
 };
